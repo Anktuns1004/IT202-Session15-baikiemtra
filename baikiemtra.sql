@@ -1,5 +1,4 @@
 
-
 -- 1. Tạo và sử dụng Cơ sở dữ liệu
 CREATE DATABASE IF NOT EXISTS StudentManagement;
 USE StudentManagement;
@@ -117,6 +116,18 @@ BEGIN
 	ELSE 
 	COMMIT;
 	END IF;
+END //
+DELIMITER ;
+
+DELIMITER //
+CREATE TRIGGER tg_prevent_pass_update
+BEFORE UPDATE ON grades
+FOR EACH ROW
+BEGIN 
+IF OLD.score >= 4.0 THEN 
+SIGNAL SQLSTATE '45000'
+SET MESSAGE_TEXT = 'Qua mon, khong duoc sua diem';
+END IF;
 END //
 DELIMITER ;
 
